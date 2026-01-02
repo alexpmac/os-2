@@ -23,6 +23,13 @@ curl -O https://desktop.docker.com/linux/main/amd64/docker-desktop-x86_64.rpm
 dnf5 install -y ./docker-desktop-x86_64.rpm
 rm docker-desktop-x86_64.rpm
 
+# install vscode
+sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc &&
+echo -e "[code]\nname=Visual Studio Code\nbaseurl=https://packages.microsoft.com/yumrepos/vscode\nenabled=1\nautorefresh=1\ntype=rpm-md\ngpgcheck=1\ngpgkey=https://packages.microsoft.com/keys/microsoft.asc" | sudo tee /etc/yum.repos.d/vscode.repo > /dev/null
+
+dnf check-update &&
+sudo dnf -y install code
+
 # Use a COPR Example:
 #
 # dnf5 -y copr enable ublue-os/staging
