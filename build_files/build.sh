@@ -32,5 +32,4 @@ rm docker-desktop-x86_64.rpm
 
 #### Example for enabling a System Unit File
 
-systemctl enable docker.socket
 systemctl enable podman.socket
