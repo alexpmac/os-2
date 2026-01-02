@@ -9,8 +9,18 @@ set -ouex pipefail
 # List of rpmfusion packages can be found here:
 # https://mirrors.rpmfusion.org/mirrorlist?path=free/fedora/updates/39/x86_64/repoview/index.html&protocol=https&redirect=1
 
+dnf5 install -y dnf-plugins-core
+
 # this installs a package from fedora repos
-dnf5 install -y tmux 
+dnf5 install -y tmux
+
+# azure cli
+dnf5 install -y azure-cli
+
+# setup docker
+dnf-3 config-manager --add-repo https://download.docker.com/linux/fedora/docker-ce.repo
+wget https://desktop.docker.com/linux/main/amd64/docker-desktop-x86_64.rpm
+dnf5 install ./docker-desktop-x86_64.rpm
 
 # Use a COPR Example:
 #
