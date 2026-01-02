@@ -19,8 +19,9 @@ dnf5 install -y azure-cli
 
 # setup docker
 dnf-3 config-manager --add-repo https://download.docker.com/linux/fedora/docker-ce.repo
-wget https://desktop.docker.com/linux/main/amd64/docker-desktop-x86_64.rpm
+curl -O https://desktop.docker.com/linux/main/amd64/docker-desktop-x86_64.rpm
 dnf5 install ./docker-desktop-x86_64.rpm
+rm docker-desktop-x86_64.rpm
 
 # Use a COPR Example:
 #
