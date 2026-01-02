@@ -20,7 +20,7 @@ dnf5 install -y azure-cli
 # setup docker
 dnf-3 config-manager --add-repo https://download.docker.com/linux/fedora/docker-ce.repo
 curl -O https://desktop.docker.com/linux/main/amd64/docker-desktop-x86_64.rpm
-dnf5 install ./docker-desktop-x86_64.rpm
+dnf5 install -y ./docker-desktop-x86_64.rpm
 rm docker-desktop-x86_64.rpm
 
 # Use a COPR Example:
@@ -32,4 +32,5 @@ rm docker-desktop-x86_64.rpm
 
 #### Example for enabling a System Unit File
 
+systemctl enable docker.socket
 systemctl enable podman.socket
